@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bag Maluca Delivery — Luan</title>
+  <meta name="description" content="Cardápio divertido do Luan Delivery para o Dia da Mochila Maluca" />
+  <style>
+    :root{
+      --bg:#fff7ff;
+      --pink:#ff7ac8;
+      --magenta:#ff3ea5;
+      --violet:#8b5cf6;
+      --yellow:#ffd166;
+      --mint:#b6f7d2;
+      --blue:#76c7ff;
+      --ink:#1b1b1f;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--ink)}
+    .wrap{max-width:960px;margin:0 auto;padding:24px}
+    header{position:relative;display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;padding:20px 24px;border-radius:24px;box-shadow:0 12px 30px rgba(139,92,246,.25)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .logo span{font-size:32px}
+    h1{font-size:clamp(22px,5vw,36px);line-height:1.05;margin:0}
+    .tag{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--magenta);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+    .card{grid-column:span 12;background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.08);position:relative;overflow:hidden}
+    .card h2{margin:0 0 8px 0;font-size:clamp(18px,4vw,26px)}
+    .card p{margin:6px 0 0 0;font-size:clamp(14px,2.6vw,16px)}
+    .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;font-weight:700}
+    .pill.p1{background:var(--mint)}
+    .pill.p2{background:var(--yellow)}
+    .pill.p3{background:var(--blue)}
+
+    .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .item{background:#fff;border:2px dashed #eee;border-radius:20px;padding:16px;position:relative;overflow:hidden}
+    .badge{position:absolute;top:10px;right:10px;background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:6px 10px;font-size:12px}
+    .item h3{margin:10px 0 6px 0;font-size:20px}
+    .item p{margin:0;font-size:14px}
+    .price{margin-top:10px;font-weight:800;color:var(--magenta)}
+
+    .mission{background:linear-gradient(135deg,#fff, var(--mint));}
+
+    .qr-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+    .qr{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+    .qr img{width:220px;max-width:60vw;height:auto;display:block}
+    .qr small{display:block;margin-top:6px;color:#555}
+
+    footer{margin:24px 0 12px 0;text-align:center;color:#666}
+
+    /* confetis animados simples */
+    .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .dot{position:absolute;width:10px;height:10px;border-radius:50%;opacity:.7;animation: fall 6s linear infinite}
+    @keyframes fall{from{transform:translateY(-20vh) rotate(0)} to{transform:translateY(120vh) rotate(720deg)}}
+
+    @media (min-width:720px){
+      .card.half{grid-column:span 6}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🍔</span></div>
+        <div>
+          <h1>Bag Maluca Delivery — <span style="white-space:nowrap">Luan</span></h1>
+          <div class="tag">Pedido nº 007 — missão: entregar antes do recreio!</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-labelledby="menuTitle">
+      <div class="card mission half">
+        <h2 id="menuTitle">🎯 Missão do Entregador</h2>
+        <p>Você é o <strong>Luan</strong>, o entregador mais veloz da escola! Complete as missões para desbloquear um <strong>brinde secreto</strong> 👀</p>
+        <ul>
+          <li>🚴‍♂️ Missão 1: Entregar 3 sorrisos</li>
+          <li>🧃 Missão 2: Achar o <em>Suco de Herói</em></li>
+          <li>🎉 Missão 3: Gritar “Pedido pronto!” (não muito alto 😅)</li>
+        </ul>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill p1">⭐ Nível: Entregador Mirim</span>
+          <span class="pill p2">⏱️ Tempo: antes do recreio</span>
+          <span class="pill p3">🎁 Brinde: risada garantida</span>
+        </div>
+      </div>
+
+      <div class="card half">
+        <h2>📜 Regras do Cardápio</h2>
+        <p>Este é um cardápio <strong>de brincadeira</strong> para o Dia da Mochila Maluca. Tudo aqui é <em>deliciosamente imaginário</em> 🍭✨</p>
+        <p>Ajude o Luan a escolher um combo e completar a missão!</p>
+      </div>
+
+      <div class="card" style="background:linear-gradient(180deg,#fff, #ffe9f8)">
+        <h2>🍟 Combos Malucos</h2>
+        <div class="menu">
+          <div class="item">
+            <div class="badge">Favorito</div>
+            <div style="font-size:42px" aria-hidden="true">🍔🍟</div>
+            <h3>Combo Turbina do Luan</h3>
+            <p>Pão de nuvem + Hambúrguer arco-íris + Batatinhas do Espaço</p>
+            <div class="price">🎈 Brinde: adesivo secreto</div>
+          </div>
+          <div class="item">
+            <div style="font-size:42px" aria-hidden="true">🧁✨</div>
+            <h3>Doce Explosão</h3>
+            <p>Cupcake mágico com confete + Névoa de açúcar</p>
+            <div class="price">💫 Poder: risada infinita</div>
+          </div>
+          <div class="item">
+            <div style="font-size:42px" aria-hidden="true">🌭🚀</div>
+            <h3>Foguete Salgado</h3>
+            <p>Doguinho supersônico com ketchup de estrela</p>
+            <div class="price">🚀 Velocidade +100</div>
+          </div>
+          <div class="item">
+            <div style="font-size:42px" aria-hidden="true">🧃🦸</div>
+            <h3>Suco de Herói</h3>
+            <p>Sabor mistério (dura até o recreio!)</p>
+            <div class="price">🛡️ Energia +50</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔐 Área Secreta</h2>
+        <p>Escaneie o QR Code para desbloquear uma <strong>mensagem do Luan</strong>, imprimir desenhos para colorir e ver as <em>missões bônus</em> 🎨📜</p>
+        <div class="qr-wrap">
+          <div class="qr">
+            <!-- ✅ ATENÇÃO: troque a URL abaixo pelo endereço final onde este site ficará publicado (GitHub Pages, Netlify, Google Sites, etc.).  -->
+            <!-- Exemplo: https://seuusuario.github.io/luan-delivery -->
+            <img alt="QR Code para abrir o Cardápio do Luan" 
+                 src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=https%3A%2F%2Fseulink.com%2Fluan-delivery" />
+            <small>Coloque este QR na arte da mochila 🧸</small>
+          </div>
+          <button onclick="navigator.clipboard.writeText(window.location.href);this.innerText='Link copiado!'" style="margin-top:6px;border:none;background:var(--magenta);color:#fff;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer">Copiar link</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Feito com 💖 para o <strong>Luan</strong> — Bag Maluca Delivery
+    </footer>
+  </div>
+
+  <!-- confetis gerados -->
+  <div class="confetti" aria-hidden="true" id="confetti"></div>
+  <script>
+    // confetes simples e leves
+    const colors = ['#ffd166','#ff7ac8','#8b5cf6','#76c7ff','#b6f7d2'];
+    const c = document.getElementById('confetti');
+    for(let i=0;i<45;i++){
+      const d=document.createElement('div');
+      d.className='dot';
+      d.style.left = Math.random()*100+'%';
+      d.style.top = (Math.random()*-40)+'vh';
+      const s = 6+Math.random()*10; // size
+      d.style.width=d.style.height=s+'px';
+      d.style.background = colors[Math.floor(Math.random()*colors.length)];
+      d.style.animationDelay=(Math.random()*4)+'s';
+      d.style.animationDuration=(4+Math.random()*6)+'s';
+      c.appendChild(d);
+    }
+  </script>
+</body>
+</html>
